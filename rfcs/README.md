@@ -20,3 +20,4 @@ implementation changes default behavior.
 | [0013: A smaller islands runtime for pages that hydrate at load](./0013-smaller-islands-runtime.md)      | Implemented (islands mode)                 |                                                            |
 | [0014: Experimental Rust and Go API routes](./0014-experimental-rust-api-routes.md)                      | Experimental, opt-in                       |                                                            |
 | [0015: Report invalid doctor invocations as JSON](./0015-doctor-json-usage-errors.md)                    | Implemented in CLI                         |                                                            |
+| [0016: Static pages for routes that read no request state](./0016-static-pages-by-default.md)            | Draft, open for discussion                 |                                                            |
