@@ -3045,10 +3045,10 @@ importers:
         version: link:../farm-integration-utils
       '@react-email/render':
         specifier: 2.0.6
-        version: 2.0.6(react-dom@19.2.8)(react@19.2.4)
-      react:
-        specifier: ^18.2.0 || ^19.0.0
-        version: 19.2.4
+        version: 2.0.6(react-dom@19.2.8)(react@19.2.8)
+      nodemailer:
+        specifier: 10.6.0
+        version: 10.6.0
       resend:
         specifier: 6.10.0
         version: 6.10.0(@react-email/render@2.0.6)
@@ -3059,6 +3059,15 @@ importers:
       '@types/react':
         specifier: 19.2.13
         version: 19.2.13
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+      smtp-server:
+        specifier: 3.21.5
+        version: 3.21.5
 
   packages/farm-eve:
     devDependencies:
@@ -13281,19 +13290,6 @@ packages:
       react: 19.2.8
     dev: false
 
-  /@react-email/render@2.0.6(react-dom@19.2.8)(react@19.2.4):
-    resolution: {integrity: sha512-xOzaYkH3jLZKqN5MqrTXYnmqBYUnZSVbkxdb5PGGmDcK6sKDVMliaDiSwfXajRC9JtSHTcGc2tmGLHWuCgVpog==}
-    engines: {node: '>=20.0.0'}
-    peerDependencies:
-      react: ^18.0 || ^19.0 || ^19.0.0-rc
-      react-dom: ^18.0 || ^19.0 || ^19.0.0-rc
-    dependencies:
-      html-to-text: 9.0.5
-      prettier: 3.8.2
-      react: 19.2.4
-      react-dom: 19.2.8(react@19.2.4)
-    dev: false
-
   /@react-email/render@2.0.6(react-dom@19.2.8)(react@19.2.8):
     resolution: {integrity: sha512-xOzaYkH3jLZKqN5MqrTXYnmqBYUnZSVbkxdb5PGGmDcK6sKDVMliaDiSwfXajRC9JtSHTcGc2tmGLHWuCgVpog==}
     engines: {node: '>=20.0.0'}
@@ -21019,6 +21015,10 @@ packages:
     engines: {node: '>= 10'}
     dev: true
 
+  /ipv6-normalize@1.0.1:
+    resolution: {integrity: sha512-Bm6H79i01DjgGTCWjUuCjJ6QDo1HB96PT/xCYuyJUP9WFbVDrLSbG4EZCvOCun2rNswZb0c3e4Jt/ws795esHA==}
+    dev: true
+
   /ipx@3.1.1(@netlify/blobs@11.1.1):
     resolution: {integrity: sha512-7Xnt54Dco7uYkfdAw0r2vCly3z0rSaVhEXMzPvl3FndsTVm5p26j+PO+gyinkYmcsEUvX2Rh7OGK7KzYWRu6BA==}
     hasBin: true
@@ -23637,6 +23637,10 @@ packages:
     engines: {node: '>=0.12.0'}
     dev: true
 
+  /nodemailer@10.6.0:
+    resolution: {integrity: sha512-jWanL7D9GD3jvUDYKmoC5rWTiG8MnBgnN2yV68bgMKip1zUJhiSTyz7Eg+18y8sk5OvdVDzws5nZK5arSI4f5Q==}
+    engines: {node: '>=20.0.0'}
+
   /nopt@8.1.0:
     resolution: {integrity: sha512-ieGu42u/Qsa4TFktmaKEwM6MQH0pOWnaB3htzh0JRtx84+Mebc0cbZYN5bC+6WTZ4+77xrL9Pn5m7CV6VIkV7A==}
     engines: {node: ^18.17.0 || >=20.5.0}
@@ -24608,6 +24612,11 @@ packages:
       once: 1.4.0
     dev: false
 
+  /punycode.js@2.3.1:
+    resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
+    engines: {node: '>=6'}
+    dev: true
+
   /punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
@@ -25532,7 +25541,7 @@ packages:
       '@react-email/render':
         optional: true
     dependencies:
-      '@react-email/render': 2.0.6(react-dom@19.2.8)(react@19.2.4)
+      '@react-email/render': 2.0.6(react-dom@19.2.8)(react@19.2.8)
       postal-mime: 2.7.4
       svix: 1.88.0
     dev: false
@@ -26275,6 +26284,15 @@ packages:
   /smol-toml@1.9.0:
     resolution: {integrity: sha512-hpd+HLON7HdZXqYchMM/+LaTTbdK0AU3NngIJ4KVyWbY9bfQqdL9cD+4yf6dUoU2Ap4VsU0JkQi6FxAI1B2mXQ==}
     engines: {node: '>= 18'}
+    dev: true
+
+  /smtp-server@3.21.5:
+    resolution: {integrity: sha512-bOzUH++dQ2xT9eIjZg3hTOEoZXTj7DR3P+W7W8oLHqMYOUvV7naRU2X3gqjNy0+xj1silJbzSuJzEKJGt/vjyQ==}
+    engines: {node: '>=20.0.0'}
+    dependencies:
+      ipv6-normalize: 1.0.1
+      nodemailer: 10.6.0
+      punycode.js: 2.3.1
     dev: true
 
   /solid-js@1.9.18:
